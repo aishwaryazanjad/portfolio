@@ -1,6 +1,13 @@
+import { useState } from "react";
 import "./App.css";
 
 function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
+
   return (
     <div className="portfolio">
 
@@ -11,21 +18,65 @@ function App() {
           Aishwarya<span>.</span>
         </div>
 
-        <div className="nav-links">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#experience">Experience</a>
-          <a href="#projects">Projects</a>
-          <a href="#education">Education</a>
-          <a href="#achievements">Achievements</a>
-          <a href="#resume">Resume</a>
-          <a href="#contact">Contact</a>
+        {/* Desktop Navigation */}
+        <div className={`nav-links ${menuOpen ? "mobile-open" : ""}`}>
+
+          <a href="#home" onClick={closeMenu}>
+            Home
+          </a>
+
+          <a href="#about" onClick={closeMenu}>
+            About
+          </a>
+
+          <a href="#skills" onClick={closeMenu}>
+            Skills
+          </a>
+
+          <a href="#experience" onClick={closeMenu}>
+            Experience
+          </a>
+
+          <a href="#projects" onClick={closeMenu}>
+            Projects
+          </a>
+
+          <a href="#education" onClick={closeMenu}>
+            Education
+          </a>
+
+          <a href="#achievements" onClick={closeMenu}>
+            Achievements
+          </a>
+
+          <a href="#resume" onClick={closeMenu}>
+            Resume
+          </a>
+
+          <a href="#contact" onClick={closeMenu}>
+            Contact
+          </a>
+
         </div>
 
-        <a href="#contact" className="nav-button">
+        {/* Let's Talk */}
+        <a
+          href="#contact"
+          className="nav-button"
+          onClick={closeMenu}
+        >
           Let's Talk
         </a>
+
+        {/* Mobile Menu Button */}
+        <button
+          className="mobile-menu-button"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={menuOpen}
+        >
+          {menuOpen ? "✕" : "☰"}
+        </button>
 
       </nav>
 
@@ -41,18 +92,11 @@ function App() {
           </div>
 
           <h1>
-            <span className="hero-white">Hi, I'm</span>
+            Hi, I'm
             <br />
-
-            <span className="hero-name">
-              Aishwarya
-            </span>
-
+            <span>Aishwarya</span>
             <br />
-
-            <span className="hero-surname">
-              Zanjad.
-            </span>
+            <span>Zanjad.</span>
           </h1>
 
           <h2>
@@ -251,10 +295,7 @@ function App() {
 
 
       {/* ================= SKILLS ================= */}
-      <section
-        className="section skills-section"
-        id="skills"
-      >
+      <section className="section skills-section" id="skills">
 
         <div className="section-heading">
           <span>02</span>
@@ -263,9 +304,7 @@ function App() {
 
         <div className="skills-grid">
 
-          {/* Programming */}
           <div className="skill-card">
-
             <div className="skill-number">
               01
             </div>
@@ -277,13 +316,10 @@ function App() {
             <p>
               Java, JavaScript
             </p>
-
           </div>
 
 
-          {/* Frontend */}
           <div className="skill-card">
-
             <div className="skill-number">
               02
             </div>
@@ -296,13 +332,10 @@ function App() {
               HTML5, CSS3, Bootstrap, Tailwind CSS,
               React.js
             </p>
-
           </div>
 
 
-          {/* Backend */}
           <div className="skill-card">
-
             <div className="skill-number">
               03
             </div>
@@ -314,13 +347,10 @@ function App() {
             <p>
               Node.js, Express.js, REST APIs
             </p>
-
           </div>
 
 
-          {/* Database */}
           <div className="skill-card">
-
             <div className="skill-number">
               04
             </div>
@@ -332,13 +362,10 @@ function App() {
             <p>
               MySQL, MongoDB
             </p>
-
           </div>
 
 
-          {/* Core CS */}
           <div className="skill-card">
-
             <div className="skill-number">
               05
             </div>
@@ -351,13 +378,10 @@ function App() {
               Data Structures & Algorithms,
               OOP, DBMS
             </p>
-
           </div>
 
 
-          {/* Tools */}
           <div className="skill-card">
-
             <div className="skill-number">
               06
             </div>
@@ -369,7 +393,6 @@ function App() {
             <p>
               Git, GitHub, VS Code
             </p>
-
           </div>
 
         </div>
@@ -378,10 +401,7 @@ function App() {
 
 
       {/* ================= EXPERIENCE ================= */}
-      <section
-        className="section"
-        id="experience"
-      >
+      <section className="section" id="experience">
 
         <div className="section-heading">
           <span>03</span>
@@ -391,11 +411,9 @@ function App() {
         <div className="experience-card">
 
           <div>
-
             <div className="experience-date">
               DEC 2025 – JAN 2026
             </div>
-
           </div>
 
           <div>
@@ -462,9 +480,10 @@ function App() {
           databases, and practical application features.
         </p>
 
+
         <div className="projects-grid">
 
-          {/* ================= PROJECT 1 ================= */}
+          {/* PROJECT 1 */}
           <div className="project-card featured">
 
             <div className="project-number">
@@ -513,7 +532,7 @@ function App() {
           </div>
 
 
-          {/* ================= PROJECT 2 ================= */}
+          {/* PROJECT 2 */}
           <div className="project-card">
 
             <div className="project-number">
@@ -557,7 +576,7 @@ function App() {
           </div>
 
 
-          {/* ================= PROJECT 3 ================= */}
+          {/* PROJECT 3 */}
           <div className="project-card">
 
             <div className="project-number">
@@ -617,7 +636,6 @@ function App() {
 
         <div className="achievement-grid">
 
-          {/* Achievement 1 */}
           <div className="achievement-card">
 
             <strong>
@@ -636,7 +654,6 @@ function App() {
           </div>
 
 
-          {/* Achievement 2 */}
           <div className="achievement-card">
 
             <strong>
@@ -655,7 +672,6 @@ function App() {
           </div>
 
 
-          {/* Achievement 3 */}
           <div className="achievement-card">
 
             <strong>
@@ -691,7 +707,6 @@ function App() {
 
         <div className="education-timeline">
 
-          {/* Degree */}
           <div className="education-item">
 
             <span>
@@ -718,7 +733,6 @@ function App() {
           </div>
 
 
-          {/* XII */}
           <div className="education-item">
 
             <span>
@@ -744,7 +758,6 @@ function App() {
           </div>
 
 
-          {/* X */}
           <div className="education-item">
 
             <span>
@@ -832,7 +845,6 @@ function App() {
 
           <div className="resume-buttons">
 
-            {/* VIEW RESUME IN NEW TAB */}
             <a
               href="/resume.pdf"
               target="_blank"
@@ -842,7 +854,6 @@ function App() {
               View Resume ↗
             </a>
 
-            {/* DOWNLOAD RESUME */}
             <a
               href="/resume.pdf"
               download="Aishwarya_Zanjad_Resume.pdf"
@@ -879,8 +890,6 @@ function App() {
           collaborations. Feel free to connect with me.
         </p>
 
-
-        {/* EMAIL */}
         <a
           href="mailto:aishwaryazanjad800@gmail.com"
           className="email-button"
@@ -888,8 +897,6 @@ function App() {
           aishwaryazanjad800@gmail.com
         </a>
 
-
-        {/* CONTACT DETAILS */}
         <div className="contact-socials">
 
           <a href="tel:+918830773800">
